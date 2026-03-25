@@ -1,0 +1,102 @@
+[
+  {
+    "id": "sig_001",
+    "companyId": "company_pulseframe_seed",
+    "source": "posthog",
+    "type": "FUNNEL_DROP",
+    "title": "64% of signups never create their first monitor",
+    "description": "Users drop off heavily after adding an API key. They reach the 'Create Monitor' screen but never complete it. Most exits happen within 5 minutes — suggesting the configuration UI is too complex, not abandonment.",
+    "severity": "HIGH",
+    "arrAtRisk": 4800,
+    "usersAffected": 47,
+    "rawData": {
+      "funnelSteps": [
+        { "step": 1, "name": "signup_started", "count": 131, "conversionRate": 1.0 },
+        { "step": 2, "name": "api_key_added", "count": 98, "conversionRate": 0.75 },
+        { "step": 3, "name": "first_monitor_created", "count": 47, "conversionRate": 0.36 },
+        { "step": 4, "name": "first_alert_triggered", "count": 29, "conversionRate": 0.22 },
+        { "step": 5, "name": "subscription_started", "count": 14, "conversionRate": 0.11 }
+      ],
+      "biggestDrop": { "step": 3, "name": "first_monitor_created", "dropOffRate": 0.64 },
+      "dateRange": "last_30_days"
+    },
+    "extractedIntent": "Onboarding has a critical drop at monitor creation. The configuration form (URL, check interval, alert conditions, on-call routing) is too complex for first-time users. A guided setup wizard with smart defaults would likely double conversion.",
+    "status": "PENDING",
+    "detectedAt": "2026-03-23T09:00:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "sig_002",
+    "companyId": "company_pulseframe_seed",
+    "source": "posthog",
+    "type": "RETENTION_DROP",
+    "title": "Day-30 retention is 61% — users lose the habit after first incident",
+    "description": "Users who set up alerts and experience their first real incident have strong week-1 retention (82%). But day-30 drops to 61%. Pattern: users set up Pulseframe during a crisis, it helps, they don't come back until the next crisis. No habit formed.",
+    "severity": "HIGH",
+    "arrAtRisk": 3600,
+    "usersAffected": 19,
+    "rawData": {
+      "retentionByDay": [
+        { "day": 0, "retention": 1.0 },
+        { "day": 7, "retention": 0.82 },
+        { "day": 14, "retention": 0.74 },
+        { "day": 30, "retention": 0.61 },
+        { "day": 60, "retention": 0.48 }
+      ],
+      "cohortSize": 31,
+      "dateRange": "last_90_days"
+    },
+    "extractedIntent": "Product is reactive, not proactive. Users only engage during incidents. Missing: a weekly health digest, trend surfacing ('your API latency increased 18% this week'), or proactive anomaly detection that shows value before a crisis hits.",
+    "status": "PENDING",
+    "detectedAt": "2026-03-22T14:00:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "sig_003",
+    "companyId": "company_pulseframe_seed",
+    "source": "posthog",
+    "type": "FEATURE_UNUSED",
+    "title": "Status page feature used by only 18% of paying customers",
+    "description": "Status page was shipped 6 weeks ago. 18% adoption among paying customers, despite being prominently featured in onboarding. Users who do use it rarely share the URL publicly. Possible misalignment between what we built (public status page) and what customers actually want (internal dashboard for their team).",
+    "severity": "MEDIUM",
+    "arrAtRisk": null,
+    "usersAffected": 25,
+    "rawData": {
+      "featureAdoption": {
+        "slack_integration": 0.78,
+        "alert_rules": 0.71,
+        "incident_timeline": 0.44,
+        "status_page": 0.18,
+        "api_docs": 0.09
+      },
+      "payingCustomersSample": 31
+    },
+    "extractedIntent": "Status page has low adoption. Build history confirms: customers said they wanted a status page but usage suggests they actually wanted an internal health dashboard. Before investing more in status pages, validate whether the right feature is a public page or a private team dashboard.",
+    "status": "PENDING",
+    "detectedAt": "2026-03-21T10:00:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "sig_004",
+    "companyId": "company_pulseframe_seed",
+    "source": "posthog",
+    "type": "FEATURE_UNUSED",
+    "title": "Team invitations used by only 12% — Pulseframe is being used solo",
+    "description": "Only 12% of paying accounts have more than one team member. Yet 'team collaboration' is prominently marketed on the pricing page. Most customers are using Pulseframe solo. This misalignment may explain why expansion revenue is near zero.",
+    "severity": "MEDIUM",
+    "arrAtRisk": 2400,
+    "usersAffected": 27,
+    "rawData": {
+      "accountsByTeamSize": {
+        "1_member": 0.88,
+        "2_to_5_members": 0.10,
+        "6_plus_members": 0.02
+      },
+      "payingAccountsSample": 31
+    },
+    "extractedIntent": "Pulseframe is being adopted individually, not team-wide. This limits expansion revenue and makes churn risk higher (single-user products have no network stickiness). Opportunity: drive team adoption by adding collaboration features that make alerts more useful when shared.",
+    "status": "PENDING",
+    "detectedAt": "2026-03-20T16:00:00Z",
+    "isSeed": true
+  }
+]

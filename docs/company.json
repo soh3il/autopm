@@ -1,0 +1,58 @@
+{
+  "id": "company_pulseframe_seed",
+  "name": "Pulseframe",
+  "url": "pulseframe.io",
+  "description": "API monitoring and alerting for developer teams. Tracks uptime, latency, and error rates across your entire API surface — with on-call routing and incident timelines.",
+  "stage": "early",
+  "isSeed": true,
+  "teamConfig": {
+    "headcount": 4,
+    "engineers": 3,
+    "roles": [
+      "Founder/CEO (product + GTM)",
+      "Backend engineer (infra + API)",
+      "Frontend engineer (dashboard)",
+      "Founding engineer (integrations)"
+    ],
+    "velocity": "Shipping every 1–2 weeks",
+    "capacity": "2 engineers available this sprint",
+    "activeProjects": ["Slack alerting redesign", "PagerDuty integration"]
+  },
+  "strategyConfig": {
+    "northStar": "Teams actively using alerting rules per week",
+    "bets": [
+      "Win the mid-market developer team (5–50 engineers)",
+      "Become the default API health layer for tools built on third-party APIs",
+      "Expand from monitoring into incident postmortems"
+    ],
+    "okrs": [
+      { "objective": "Reach $15K MRR", "metric": "MRR", "target": 15000, "current": 6200, "unit": "USD/month" },
+      { "objective": "Time-to-first-alert under 3 min", "metric": "ttfa_minutes", "target": 3, "current": 9 },
+      { "objective": "30-day retention to 80%", "metric": "day30_retention", "target": 80, "current": 61, "unit": "percent" }
+    ]
+  },
+  "customerConfig": {
+    "total": 84,
+    "paying": 31,
+    "mrr": 6200,
+    "arr": 74400,
+    "segments": [
+      { "name": "Developer tools startups", "count": 18, "payingCount": 12, "mrr": 2880, "churnRate": 0.06 },
+      { "name": "SaaS teams (10–50 eng)", "count": 9, "payingCount": 9, "mrr": 2700, "churnRate": 0.04 },
+      { "name": "Solo devs / indie hackers", "count": 57, "payingCount": 10, "mrr": 620, "churnRate": 0.14 }
+    ]
+  },
+  "productConfig": {
+    "stack": ["Next.js", "TypeScript", "PostgreSQL", "Redis", "Node.js", "AWS"],
+    "integrations": ["Slack", "PagerDuty (beta)", "Email", "Webhooks"],
+    "keyFunnelEvents": [
+      "signup_started", "api_key_added", "first_monitor_created",
+      "first_alert_triggered", "team_member_invited", "subscription_started"
+    ],
+    "technicalDebt": [
+      "Alert rule UI is hard to configure — most users email support",
+      "No mobile experience",
+      "Dashboard loads slowly for >50 monitors"
+    ]
+  }
+}

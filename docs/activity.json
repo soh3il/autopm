@@ -1,0 +1,68 @@
+[
+  {
+    "id": "act_001",
+    "type": "INBOX",
+    "title": "64% of signups never create their first monitor",
+    "description": "PostHog detected a critical funnel drop at the monitor configuration step. 47 users affected in the last 30 days. Estimated $4,800 ARR at risk from failed conversions.",
+    "source": "PostHog",
+    "severity": "HIGH",
+    "workItemId": "opp_001",
+    "requiresApproval": true,
+    "suggestedAction": "Create guided wizard work item — estimated 28h, frontend only",
+    "detectedAt": "2026-03-23T09:00:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "act_002",
+    "type": "INBOX",
+    "title": "Day-30 retention at 61% — below 80% target",
+    "description": "Retention analysis shows users engage during incidents but don't return between them. No habit-forming mechanism exists. Pattern matches products without proactive value delivery.",
+    "source": "PostHog",
+    "severity": "HIGH",
+    "workItemId": "opp_002",
+    "requiresApproval": true,
+    "suggestedAction": "Create weekly digest email — estimated 18h, highest ROI fix for retention OKR",
+    "detectedAt": "2026-03-22T14:00:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "act_003",
+    "type": "ACTIVITY",
+    "title": "Scored 5 opportunities from 4 signals",
+    "description": "Analyzed PostHog funnel, retention cohorts, and feature adoption. Created 5 work items. 2 critical, 1 high, 1 medium-research, 1 delayed.",
+    "source": "System",
+    "requiresApproval": false,
+    "detectedAt": "2026-03-23T09:06:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "act_004",
+    "type": "ACTIVITY",
+    "title": "Correlation: status page + team invitations signal same root cause",
+    "description": "Status page low adoption (18%) and team invitations low adoption (12%) both point to the same issue — the product is being used solo, not team-wide. Merged into one work item: internal team health dashboard.",
+    "source": "System",
+    "requiresApproval": false,
+    "detectedAt": "2026-03-23T09:07:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "act_005",
+    "type": "ACTIVITY",
+    "title": "PostHog sync completed",
+    "description": "Processed 6,214 events across 84 accounts. 4 signals detected. 2 new work items created. Next sync in 15 minutes.",
+    "source": "PostHog",
+    "requiresApproval": false,
+    "detectedAt": "2026-03-23T08:50:00Z",
+    "isSeed": true
+  },
+  {
+    "id": "act_006",
+    "type": "ACTIVITY",
+    "title": "Decision logged: anomaly detection → delayed",
+    "description": "Work item 'Anomaly detection' moved to Delay. Reasoning: 96h complexity, high implementation risk. Revisit after retention metrics improve.",
+    "source": "System",
+    "requiresApproval": false,
+    "detectedAt": "2026-03-22T16:30:00Z",
+    "isSeed": true
+  }
+]
